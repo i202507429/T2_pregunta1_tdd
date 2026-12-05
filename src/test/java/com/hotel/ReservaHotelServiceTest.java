@@ -1,10 +1,19 @@
 package com.hotel;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import java.time.LocalDate;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ReservaHotelServiceTest {
+
+    private ReservaHotelService service;
+
+    @BeforeEach
+    void setUp() {
+        service = new ReservaHotelService();
+    }
+
     @Test
     void testCamposEnBlanco() {
         ReservaHotelService service = new ReservaHotelService();
@@ -39,6 +48,7 @@ public class ReservaHotelServiceTest {
         String resultado = service.registrarHabitacion("205", "Carlos", LocalDate.now().plusDays(2));
         assertEquals("El registro ha sido exitoso", resultado);
     }
+
 
 
 }
