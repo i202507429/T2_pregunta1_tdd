@@ -22,6 +22,10 @@ public class ReservaHotelService {
             return "Debe ingresar una fecha valida";
         }
 
-        return "";
+        if (!fechaReserva.isAfter(LocalDate.now())) {
+            return "Debe ingresar una fecha valida";
+        }
+
+        return "El registro ha sido exitoso";
     }
 }
