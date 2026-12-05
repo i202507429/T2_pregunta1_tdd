@@ -33,4 +33,12 @@ public class ReservaHotelServiceTest {
         assertEquals("Debe ingresar una fecha valida", resultado);
     }
 
+    @Test
+    void testRegistroExitoso() {
+        ReservaHotelService service = new ReservaHotelService();
+        String resultado = service.registrarHabitacion("205", "Carlos", LocalDate.now().plusDays(2));
+        assertEquals("El registro ha sido exitoso", resultado);
+    }
+
+
 }
